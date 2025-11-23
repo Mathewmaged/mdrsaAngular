@@ -1,0 +1,130 @@
+<form #customStylesForm="ngForm" (ngSubmit)="onSubmit(customStylesForm.value,$event)" cForm
+    class="row g-3 needs-validation">
+    <c-col md="4">
+        <label cLabel for="validationCustom01">اسم الموظف</label>
+        <input cFormControl id="validationCustom01" required type="text" value="" [(ngModel)]="userName" name="userName"/>
+    </c-col>
+    <c-col md="3">
+        <label cLabel for="validationCustom04">الوظيفة</label>
+        <select aria-label="Default select example" cSelect [(ngModel)]="RoleId"  name="RoleId" class="form-control">
+            <option value="0">اختر</option>
+            <option *ngFor="let item of roles; let i = index" value="{{item.id}}">{{item.roleName}}</option>
+          </select>
+    </c-col>
+    <c-col md="3">
+        <label cLabel for="validationCustom04">الفرع</label>
+        <select aria-label="Default select example" cSelect [(ngModel)]="BranchId"  name="BranchId" class="form-control">
+            <option value="0">اختر</option>
+            <option *ngFor="let item of brancehs; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+    </c-col>
+    <!-- <c-col md="4">
+        <label cLabel for="validationCustom04">التاريخ</label>
+        <input type="date" class="form-control" name="date" id="date" [(ngModel)] = "date">
+    </c-col> -->
+    <c-col md="5">
+        <label cLabel for="validationCustom04">الشهر</label>
+    
+        <select cSelect id="validationCustom04" required [(ngModel)]="monthId" name="monthId">
+          <option value="0">اختر</option>
+          <option *ngFor="let item of months; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+      </c-col>
+      <c-col md="5">
+        <label cLabel for="validationCustom04">السنة</label>
+        <select cSelect id="validationCustom04" required [(ngModel)]="yearId" name="yearId">
+          <option value="0">اختر</option>
+          <option *ngFor="let item of years; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+      </c-col>
+     
+    <c-col md="6">
+        <button cButton class="me-1" color="primary" type="submit" style="margin-block: 20px;margin-inline: 20px !important;">
+            بحث
+        </button>
+        <button color="secondary" cButton class="me-1" (click)="print()" style="color: white;margin-inline: 20px !important;">
+          طباعة
+        </button>
+    </c-col>
+</form>
+<div style="padding-block: 8px;">
+  <strong>ملاحظات:</strong>
+  <pre style="border: 1px solid #ccc; padding: 10px; border-radius: 5px; margin-top: 5px; white-space: pre-wrap;">
+  {{ notes }}
+</pre>
+</div>
+<table [striped]="true" cTable >
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">اسم الموظف</th>
+        <th scope="col">الفرع</th>
+        <th scope="col">الحضور  &nbsp;&nbsp;/ &nbsp;&nbsp; الانصراف</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of user; let i = index">
+        <th scope="row">{{i+1}}</th>
+        <td>{{item.userName}}</td>
+        <td>{{item.branchName}}</td>
+        <td>
+        <tr *ngFor="let item2 of item.attendances; let i = index">
+            <td >{{item2.attendDate | date:"d/M/yyyy hh:mm a"}}</td>
+            <td> &nbsp;&nbsp; /  &nbsp;&nbsp;</td>
+            <td *ngIf="item2.departureDate != '0001-01-01T00:00:00'">{{item2.departureDate | date:"d/M/yyyy hh:mm a"}}</td>
+        </tr>
+        </td>
+      </tr>
+    </tbody>
+</table>
+<div #printSection class="hidden-print d-none" >
+  
+  <div style=" border: 2px solid #000;padding: 20px;">
+    <img src="../../../../assets/images/EzzLogo.jpeg" alt="Report Image" class="report-image" height="100xp" style="margin: auto;
+    display: block; " />
+    <h2 style="margin: auto;display: flex;justify-content: center;padding-block: 20px;">كشف حضور وانصراف</h2>
+  
+    <div style="width: 50%;">
+      <p class="sepTitle"><strong>التاريخ :</strong> {{ userAttendReport.createDate | date:"d/M/yyyy" }}</p>
+    </div>
+    <div style="padding-block: 8px;">
+      <strong>ملاحظات:</strong>
+      <div style="border: 1px solid #ccc; padding: 10px; border-radius: 5px; margin-top: 5px;">
+        {{ userAttendReport.notes }}
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th >#</th>
+          <th >اسم الموظف</th>
+          <th >الفرع</th>
+          <!-- <th >ملاحظات</th> -->
+          <th >الحضور </th>
+          <th>الانصراف</th>
+          
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of user; let i = index">
+          <td>{{i+1}}</td>
+          <td>{{item.userName}}</td>
+          <td>{{item.branchName}}</td>
+          <!-- <td> -->
+          <!-- <tr *ngFor="let item2 of item.attendances; let i = index"> -->
+              <td >  {{item.attendances[0].attendDate | date:"d/M/yyyy hh:mm a"}}
+               
+                <!-- <ng-container *ngIf="item.attendances[0].departureDate != '0001-01-01T00:00:00'">
+                  {{item.attendances[0].departureDate | date:"d/M/yyyy hh:mm a"}}
+                </ng-container></td> -->
+              <!-- <td> &nbsp;&nbsp; /  &nbsp;&nbsp;</td> -->
+              <td *ngIf="item.attendances[0].departureDate != '0001-01-01T00:00:00'">{{item.attendances[0].departureDate | date:"d/M/yyyy hh:mm a"}}</td>
+          <!-- </tr> -->
+          <!-- </td> -->
+          <!-- <td>{{item.attendNotes}}</td> -->
+          
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

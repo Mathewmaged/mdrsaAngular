@@ -1,0 +1,44 @@
+<c-card class="mb-4">
+    <c-card-header>
+      {{details.title}}
+    </c-card-header>
+    <c-card-body>
+      <div class="bd-example">
+        <dl class="row">
+          <dt class="col-sm-3">الفرع</dt>
+          <dd class="col-sm-9">{{details.branchName}}</dd>
+
+          <dt class="col-sm-3">عن شهر</dt>
+          <dd class="col-sm-9">{{details.monthName}}</dd>
+
+          <dt class="col-sm-3">الموظف المسؤول</dt>
+          <dd class="col-sm-9">{{details.userName}}</dd>
+          
+          <dt class="col-sm-3">التاريخ</dt>
+          <dd class="col-sm-9">{{details.createDate | date:"d/M/yyyy"}}</dd>
+
+          <!--<dt class="col-sm-3 c-d-block c-text-truncate">اخر شهر سداد</dt>
+          <dd class="col-sm-9 c-d-block c-text-truncate">{{details.lastMonthPaid}} / {{details.years}}</dd> -->
+        </dl>
+      </div>
+    </c-card-body>
+  </c-card>
+  <h3>  الطلاب </h3>
+  <table [striped]="true" cTable >
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">اسم الطالب</th>
+        <th scope="col">الإيجابيات</th>
+        <th scope="col">السلبيات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of details.lnkNewStudentReport; let i = index">
+        <th scope="row">{{i+1}}</th>
+        <td>{{item.student.name}}</td>
+        <td>{{item.positivies}}</td>
+        <td>{{item.negativies}}</td>
+      </tr>
+    </tbody>
+  </table>

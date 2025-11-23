@@ -1,0 +1,33 @@
+<h3>{{studentName}}</h3>
+<form #customStylesForm="ngForm" (ngSubmit)="onSubmit1()" cForm class="row g-3 needs-validation" [validated]="customStylesValidated">
+    <c-col md="3">
+        <label cLabel for="validationCustom03">الشهر</label>
+        <select cSelect id="validationCustom03" required [(ngModel)]="monthId" name="monthId">
+            <option *ngFor="let item of months; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="3">
+        <label cLabel for="validationCustom04">السنة</label>
+        <select cSelect id="validationCustom04" required [(ngModel)]="yearId" name="yearId">
+            <option *ngFor="let item of years; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="4">
+        <label cLabel for="validationCustom02">القيمة</label>
+        <input cFormControl id="validationCustom02" required type="number" value="0"  min="1" [(ngModel)]="cost" name="cost"/>
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <div class="mb-3">
+        <label cLabel class="form-label" for="validationTextarea" >
+            ملاحظات
+        </label>
+        <textarea cFormControl id="validationTextarea" placeholder="ملاحظات" [(ngModel)]="notes" name="notes"></textarea>
+    </div>
+    <c-col xs="12" style="margin-bottom: 40px;">
+        <button cButton class="me-1" color="primary" type="submit">
+            دفع
+        </button>
+    </c-col>
+</form>

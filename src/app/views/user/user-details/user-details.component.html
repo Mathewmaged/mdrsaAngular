@@ -1,0 +1,48 @@
+<c-card class="mb-4">
+    <c-card-header>
+      {{user.userName}}
+    </c-card-header>
+    <c-card-body>
+      <div class="bd-example">
+        <dl class="row">
+          <dt class="col-sm-3">الوظيفة</dt>
+          <dd class="col-sm-9">{{user.roleName}}</dd>
+
+          <dt class="col-sm-3">الفرع</dt>
+          <dd class="col-sm-9">{{user.branchName}}</dd>
+
+          <dt class="col-sm-3">رقم الهاتف</dt>
+          <dd class="col-sm-9">{{user.phone}}</dd>
+
+          
+          
+          <dt class="col-sm-3">رقم هاتف اخر</dt>
+          <dd class="col-sm-9">{{user.phoneNumber}}</dd>
+
+          <dt class="col-sm-3 c-d-block c-text-truncate">العنوان</dt>
+          <dd class="col-sm-9 c-d-block c-text-truncate">{{user.address}}</dd>
+
+          <dt class="col-sm-3">تاريخ التوظيف</dt>
+          <dd class="col-sm-9">{{user.jobDate | date:"d/M/yyyy"}}</dd>
+
+          <dt class="col-sm-3">الحالة الاجتماعية</dt>
+          <dd class="col-sm-9">{{user.socialStatusName}}</dd>
+
+          <dt class="col-sm-3">العمر</dt>
+          <dd class="col-sm-9">{{user.age}}</dd>
+
+          <dt class="col-sm-3">تاريخ الميلاد</dt>
+          <dd class="col-sm-9">{{user.birthdate | date:"d/M/yyyy"}}</dd>
+
+          <dt class="col-sm-3">الحالة الاجتماعية</dt>
+          <dd class="col-sm-9">{{user.socialStatusName}}</dd>
+
+          <dt class="col-sm-3">المؤهل الدراسي</dt>
+          <dd class="col-sm-9">{{user.qualification}}</dd>
+
+          <dt class="col-sm-3">مؤهلات اخري</dt>
+          <dd class="col-sm-9">{{user.extraQualification}}</dd>
+        </dl>
+      </div>
+    </c-card-body>
+  </c-card>

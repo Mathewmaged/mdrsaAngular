@@ -1,0 +1,49 @@
+<c-card class="mb-4">
+    <c-card-header>
+      {{details.title}}
+    </c-card-header>
+    <c-card-body>
+      <div class="bd-example">
+        <dl class="row">
+          <!-- <dt class="col-sm-3">الفرع</dt>
+          <dd class="col-sm-9">{{details.branchName}}</dd> -->
+
+          <dt class="col-sm-3">عن شهر</dt>
+          <dd class="col-sm-9">{{details.monthName}}</dd>
+
+          <dt class="col-sm-3">الموظف المسؤول</dt>
+          <dd class="col-sm-9">{{details.userName}}</dd>
+          
+          <dt class="col-sm-3">التاريخ</dt>
+          <dd class="col-sm-9">{{details.createDate | date:"d/M/yyyy"}}</dd>
+
+          <!--<dt class="col-sm-3 c-d-block c-text-truncate">اخر شهر سداد</dt>
+          <dd class="col-sm-9 c-d-block c-text-truncate">{{details.lastMonthPaid}} / {{details.years}}</dd> -->
+        </dl>
+      </div>
+    </c-card-body>
+  </c-card>
+  <!-- <c-col md="12">
+  <label cLabel for="validationCustom">الحاضرين</label>
+  <c-row  style="background-color: white;width: 100%;margin: auto;padding: 12px;
+  border-radius: 5px;border: 1px solid var(--cui-input-border-color, #b1b7c1)">
+    <c-col md="3" *ngFor="let item of details.users" style="text-align: center;padding-block: 10px;">أ/ {{item.userName}}</c-col>
+  </c-row>
+  
+  </c-col> -->
+  <!-- <c-col md="12">
+    <label cLabel for="validationCustoma">الإجراءات</label>
+    <textarea cFormControl  rows="5" disabled>{{details.procedures}}</textarea>
+  </c-col> -->
+  <c-col md="12">
+    <label cLabel for="validationCustom03">الايجابيات</label>
+    <textarea cFormControl rows="5" disabled>{{details.positives}}</textarea>
+  </c-col>
+  <c-col md="12">
+    <label cLabel for="validationCustom03">السلبيات</label>
+    <textarea cFormControl  rows="5" disabled>{{details.negatives}}</textarea>
+  </c-col>
+  <c-col md="12">
+    <label cLabel for="validationCustom03">ملاحظات</label>
+    <textarea cFormControl disabled>{{details.notes}}</textarea>
+  </c-col>

@@ -1,0 +1,31 @@
+@media print {
+    .hidden-print {
+      width: 100%;
+      text-align: right;
+      justify-content: right;
+      direction: rtl !important;
+      display: flex !important; /* Show during printing */
+    }
+    button {
+      display: none; /* Hide the print button */
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    
+    th {
+      background-color: #f2f2f2;
+    }
+    
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+    }

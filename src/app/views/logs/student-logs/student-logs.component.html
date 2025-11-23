@@ -1,0 +1,207 @@
+<div class="container-fluid" dir="rtl">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="text-primary text-center">{{ arabicTitles.pageTitle }}</h2>
+    </div>
+  </div>
+
+  <!-- Pagination Controls - Top -->
+  <div *ngIf="pagination" class="row mb-3">
+    <div class="col-md-6">
+      <div class="d-flex align-items-center">
+        <label class="me-2">{{ arabicTitles.pageSize }}:</label>
+        <select class="form-select form-select-sm" style="width: auto;"
+                [value]="paginationRequest.pageSize"
+                (change)="paginationRequest.pageSize = $any($event.target).value; onPageSizeChange()">
+          <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+        </select>
+        <span class="ms-3 text-muted">{{ getDisplayRange() }}</span>
+      </div>
+    </div>
+    <div class="col-md-6 text-start">
+      <div *ngIf="pagination.totalCount > 0" class="text-muted">
+        {{ arabicTitles.totalItems }}: {{ pagination.totalCount }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="text-center py-4">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">{{ arabicTitles.loading }}</span>
+    </div>
+    <p class="mt-2">{{ arabicTitles.loading }}</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="alert alert-danger text-center">
+    {{ error }}
+    <button class="btn btn-sm btn-outline-danger me-2" (click)="loadStudentLogs()">
+      إعادة المحاولة
+    </button>
+  </div>
+
+  <!-- Data Table -->
+  <div *ngIf="!loading && !error" class="card">
+    <div class="card-header bg-primary text-white">
+      <h5 class="card-title mb-0">{{ arabicTitles.pageTitle }}</h5>
+    </div>
+    <div class="card-body">
+      <div *ngIf="studentLogs.length === 0" class="text-center py-4">
+        <p class="text-muted">{{ arabicTitles.noData }}</p>
+      </div>
+
+      <div *ngFor="let log of studentLogs" class="card mb-4 border">
+        <div class="card-header bg-light">
+          <div class="row">
+            <div class="col-md-6">
+              <strong>{{ arabicTitles.studentId }}:</strong> {{ log.studentId }}
+            </div>
+            <div class="col-md-6 text-start">
+              <strong>{{ arabicTitles.changeDate }}:</strong> {{ formatDate(log.changeDate) }}
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- Basic Info -->
+          <div class="row mb-3">
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.nameBefore }}:</strong>
+              <span class="d-block">{{ log.nameBefore }}</span>
+            </div>
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.nameAfter }}:</strong>
+              <span class="d-block">{{ log.nameAfter }}</span>
+            </div>
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.activeBefore }}:</strong>
+              <span class="d-block">{{ log.activeBefore }}</span>
+            </div>
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.activeAfter }}:</strong>
+              <span class="d-block">{{ log.activeAfter }}</span>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.studentCodeBefore }}:</strong>
+              <span class="d-block">{{ log.studentCodeBefore }}</span>
+            </div>
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.studentCodeAfter }}:</strong>
+              <span class="d-block">{{ log.studentCodeAfter }}</span>
+            </div>
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.classBefore }}:</strong>
+              <span class="d-block">{{ log.classBefore }}</span>
+            </div>
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.classAfter }}:</strong>
+              <span class="d-block">{{ log.classAfter }}</span>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.categoryBefore }}:</strong>
+              <span class="d-block">{{ log.categoryBefore }}</span>
+            </div>
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.categoryAfter }}:</strong>
+              <span class="d-block">{{ log.categoryAfter }}</span>
+            </div>
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.costBefore }}:</strong>
+              <span class="d-block">{{ log.costBefore }} ج.م</span>
+            </div>
+            <div class="col-md-3">
+              <strong>{{ arabicTitles.costAfter }}:</strong>
+              <span class="d-block">{{ log.costAfter }} ج.م</span>
+            </div>
+          </div>
+
+          <!-- Property Changes -->
+          <div class="mt-3">
+            <h6 class="border-bottom pb-2">{{ arabicTitles.propertyChanges }}:</h6>
+            <div *ngFor="let change of log.propertyChanges" class="alert alert-info mt-2">
+              <div class="row">
+                <div class="col-md-3">
+                  <strong>{{ arabicTitles.propertyName }}:</strong>
+                  <span class="d-block">{{ change.propertyNameArabic }}</span>
+                </div>
+                <div class="col-md-3">
+                  <strong>{{ arabicTitles.oldValue }}:</strong>
+                  <span class="d-block">{{ change.oldValue }}</span>
+                </div>
+                <div class="col-md-3">
+                  <strong>{{ arabicTitles.newValue }}:</strong>
+                  <span class="d-block">{{ change.newValue }}</span>
+                </div>
+                <div class="col-md-3">
+                  <strong>{{ arabicTitles.changeDescription }}:</strong>
+                  <span class="d-block">{{ change.changeDescription }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="row mt-3 pt-3 border-top">
+            <div class="col-md-4">
+              <small class="text-muted">
+                <strong>{{ arabicTitles.modifierUserId }}:</strong> {{ log.modifierUserName }}
+              </small>
+            </div>
+            <div class="col-md-4">
+              <small class="text-muted">
+                <strong>{{ arabicTitles.changeType }}:</strong> {{ getChangeTypeArabic(log.changeType) }}
+              </small>
+            </div>
+            <div class="col-md-4">
+              <small class="text-muted">
+                <strong>عدد التغييرات:</strong> {{ log.propertyChanges.length }}
+              </small>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination Controls - Bottom -->
+  <div *ngIf="pagination && pagination.totalPages > 1" class="row mt-4">
+    <div class="col">
+      <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+          <li class="page-item" [class.disabled]="!pagination.hasPrevious">
+            <a class="page-link" (click)="onPageChange(1)" style="cursor: pointer;">{{ arabicTitles.first }}</a>
+          </li>
+          <li class="page-item" [class.disabled]="!pagination.hasPrevious">
+            <a class="page-link" (click)="onPageChange(pagination.currentPage - 1)" style="cursor: pointer;">
+              {{ arabicTitles.previous }}
+            </a>
+          </li>
+          <li *ngFor="let page of getPageNumbers()" class="page-item"
+              [class.active]="page === pagination.currentPage" [class.disabled]="page === -1">
+            <a *ngIf="page !== -1" class="page-link" (click)="onPageChange(page)" style="cursor: pointer;">{{ page }}</a>
+            <span *ngIf="page === -1" class="page-link">...</span>
+          </li>
+          <li class="page-item" [class.disabled]="!pagination.hasNext">
+            <a class="page-link" (click)="onPageChange(pagination.currentPage + 1)" style="cursor: pointer;">
+              {{ arabicTitles.next }}
+            </a>
+          </li>
+          <li class="page-item" [class.disabled]="!pagination.hasNext">
+            <a class="page-link" (click)="onPageChange(pagination.totalPages)" style="cursor: pointer;">
+              {{ arabicTitles.last }}
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>

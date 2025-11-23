@@ -1,0 +1,51 @@
+<div class="bg-light min-vh-100 d-flex flex-row align-items-center" dir="rtl">
+  <c-container>
+    <c-col lg="12" sm="12" class="mt-3" [ngStyle]="{position: 'relative'}">
+      <c-toaster [placement]="position" [ngStyle]="{display: 'contents'}" >
+        <c-toast [autohide]="false" [fade]="true" [visible]="toastStatus" color="danger">
+          <c-toast-header>حدث خطأ</c-toast-header>
+          <c-toast-body>{{errorMsg}}</c-toast-body>
+        </c-toast>
+      </c-toaster>
+    </c-col>
+    <c-row class="justify-content-center">
+      <c-col md="8">
+        <c-card-group>
+          <c-card class="p-4">
+            <c-card-body>
+              <form cForm #LoginForm="ngForm" (ngSubmit)="onSubmit(LoginForm.value,$event)">
+                <h1>تسجيل الدخول</h1>
+                <p class="text-medium-emphasis">سجل الدخول الي حسابك</p>
+                <c-input-group class="mb-3">
+                  <span cInputGroupText>
+                    <svg cIcon name="cilUser"></svg>
+                  </span>
+                  <input autoComplete="username" cFormControl placeholder="اسم المستخدم" [(ngModel)]="userName" name="userName"/>
+                </c-input-group>
+                <c-input-group class="mb-4">
+                  <span cInputGroupText>
+                    <svg cIcon name="cilLockLocked"></svg>
+                  </span>
+                  <input
+                    autoComplete="current-password"
+                    cFormControl
+                    placeholder="كلمة المرور"
+                    type="password"
+                    [(ngModel)]="password" name="password"
+                  />
+                </c-input-group>
+                <c-row>
+                  <c-col xs="6">
+                    <button cButton class="px-4" color="primary" type="submit">
+                      دخول
+                    </button>
+                  </c-col>
+                </c-row>
+              </form>
+            </c-card-body>
+          </c-card>
+        </c-card-group>
+      </c-col>
+    </c-row>
+  </c-container>
+</div>

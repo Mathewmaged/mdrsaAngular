@@ -1,0 +1,104 @@
+<form #customStylesForm="ngForm" (ngSubmit)="onSubmit1()" [validated]="customStylesValidated" cForm
+    class="row g-3 needs-validation">
+    <c-col md="3" *ngIf="roleId == 1">
+        <label cLabel for="validationCustom04">الفرع</label>
+        <select cSelect id="validationCustom04" required [(ngModel)]="BranchId" name="BranchId"
+            (ngModelChange)="changeBranch()">
+            <option value="0">اختر</option>
+            <option *ngFor="let item of brancehs; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+    </c-col>
+    <c-col md="4">
+        <label cLabel for="validationCustom01">الاشتراكات الشهرية</label>
+        <input cFormControl id="validationCustom01" required type="text" value="" [(ngModel)]="title" name="title" />
+        <!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="12" *ngIf="roleId == 1">
+        <!-- <label>الاختيارات</label> -->
+        <div class="row">
+            <div class="col-md-4">
+                <input type="checkbox" id="studentAffairsCheck" [(ngModel)]="studentAffairsCheck" name="studentAffairsCheck" /><br>
+                <label for="studentAffairsCheck">ا / ايـمــــان عــبــد الســـلام مـحمـود<br>ادارة شـئون طـلاب مـعـهــد الــعــــز</label>
+            </div>
+            <div class="col-md-4">
+                <input type="checkbox" id="accountantCheck" [(ngModel)]="accountantCheck" name="accountantCheck" /><br>
+                <label for="accountantCheck">ا / محمود سيد منوفي<br>ادارة حســـابــــات مـعهــد الــعـــــز</label>
+            </div>
+            <div class="col-md-4">
+                <input type="checkbox" id="adminCheck" [(ngModel)]="adminCheck" name="adminCheck" /><br>
+                <label for="adminCheck">ش/ مـحـمــــود عــبـــد الـســـــلام<br>مديـــر عــام لشـئـون مـعهــد الــعـــــز</label>
+            </div>
+        </div>
+    </c-col>
+    <c-col md="12">
+        <label cLabel for="validationCustom03">ملاحظات</label>
+        <textarea cFormControl id="notes" rows="5" [(ngModel)]="notes" name="notes"></textarea>
+    </c-col>
+    <c-col md="12" dir="rtl">
+        <table class="table table-bordered table-striped table-hover js-basic-example dataTable" id="DataTables_Table_0"
+            role="grid" aria-describedby="DataTables_Table_0_info">
+            <thead>
+                <th>#</th>
+                <th>الحلقة</th>
+                <th>اسم الطالب</th>
+                <th>المبلغ</th>
+                <th>عن شهر</th>
+                <th>تحميل إيصال</th>
+                <th class="text-center">أضف</th>
+                <th class="text-center">مسح</th>
+            </thead>
+            <tbody>
+                <tr *ngFor="let row of rows; let i = index">
+                    <td>
+                        {{i+1}}
+                    </td>
+                    <td>
+                        <select name="id{{i}}" id="id{{i}}" [(ngModel)]="row[0]" class="form-control"
+                            (ngModelChange)="getAllStudents(row[0],i)">
+                            <option *ngFor="let item of classes" value="{{item.id}}"> {{item.name}} </option>
+                        </select>
+                    </td>
+                    <td>
+                        <select name="studentd{{i}}" id="studentd{{i}}" [(ngModel)]="row[1]" class="form-control">
+                            <option *ngFor="let item of rows[i].students" value="{{item.id}}"> {{item.name}}
+                            </option>
+                        </select>
+                    </td>
+                    <td>
+                        <input type="text" name="cost{{i}}" id="cost{{i}}" [(ngModel)]="row[2]" class="form-control"
+                            placeholder="المبلغ">
+                    </td>
+                    <td>
+                        <select name="id{{i}}" id="id{{i}}" [(ngModel)]="row[3]" class="form-control"
+                            >
+                            <option *ngFor="let item of months" value="{{item.id}}"> {{item.name}} </option>
+                        </select>
+                        <!-- <input type="text" name="notes{{i}}" id="notes{{i}}" [(ngModel)]="row[3]" class="form-control"
+                            placeholder="ملاحظات"> -->
+                    </td>
+                    <td>
+                        <button cButton class="me-1" color="primary" type="button"  (click)="printReset(rows[i].students, rows[i])">
+                         تحميل
+                        </button>
+                    </td>
+                    <td (click)="addInput(row,$event)" style="text-align: center;"><svg
+                            xmlns="http://www.w3.org/2000/svg" width="30" viewBox="0 0 512 512">
+                            <path
+                                d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z" />
+                        </svg></td>
+                    <td (click)="DeleteInput(row,$event)" style="text-align: center;"><svg
+                            xmlns="http://www.w3.org/2000/svg" width="30" viewBox="0 0 512 512">
+                            <path
+                                d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z" />
+                        </svg></td>
+                </tr>
+            </tbody>
+        </table>
+    </c-col>
+    <c-col xs="12">
+        <button cButton class="me-1" color="primary" type="submit">
+            تسجيل
+        </button>
+    </c-col>
+</form>

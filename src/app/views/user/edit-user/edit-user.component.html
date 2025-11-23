@@ -1,0 +1,127 @@
+<c-col lg="12" sm="12" class="mt-3" [ngStyle]="{position: 'relative'}">
+    <c-toaster [placement]="position" [ngStyle]="{display: 'contents'}" >
+      <c-toast [autohide]="true" [fade]="true" [visible]="toastStatus" color="danger">
+        <c-toast-header>حدث خطأ</c-toast-header>
+        <c-toast-body>{{errorMsg}}</c-toast-body>
+      </c-toast>
+    </c-toaster>
+  </c-col>
+  <c-col lg="12" sm="12" class="mt-3" [ngStyle]="{position: 'relative'}">
+    <c-toaster [placement]="position" [ngStyle]="{display: 'contents'}" >
+      <c-toast [autohide]="true" [fade]="true" [visible]="suceesToasts" color="success">
+        <!-- <c-toast-header>حدث خطأ</c-toast-header> -->
+        <c-toast-body style="color: white;">تم الحفظ</c-toast-body>
+      </c-toast>
+    </c-toaster>
+  </c-col>
+<form #customStylesForm="ngForm" (ngSubmit)="onSubmit(customStylesForm.value,$event)" [validated]="customStylesValidated" cForm
+    class="row g-3 needs-validation">
+    <c-col md="4">
+        <label cLabel for="validationCustom01">اسم المستخدم</label>
+        <input cFormControl id="validationCustom01" required type="text" value="" [(ngModel)]="userName" name="userName"/>
+        <!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="3">
+        <label cLabel for="validationCustom04">الوظيفة</label>
+        <select aria-label="Default select example" cSelect [(ngModel)]="RoleId"  name="RoleId" class="form-control">
+            <option *ngFor="let item of roles; let i = index" value="{{item.id}}">{{item.roleName}}</option>
+          </select>
+    </c-col>
+    <c-col md="4">
+      <label cLabel for="address">العنوان</label>
+      <input cFormControl id="address" required type="text" value="" [(ngModel)]="address" name="address"/>
+      <!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+      <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+  </c-col>
+  <c-col md="3">
+    <label cLabel for="socialStatusIdId">الحالة الاجتماعية</label>
+    <select aria-label="Default select example" cSelect [(ngModel)]="socialStatusIdId"  name="socialStatusIdId" class="form-control">
+        <option *ngFor="let item of socialStauts; let i = index" value="{{item.id}}">{{item.name}}</option>
+    </select>
+</c-col>
+<c-col md="4">
+  <label cLabel for="age">العمر</label>
+  <input cFormControl id="age" required type="number" value="0"  min="1" [(ngModel)]="age" name="age"/>
+  <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+</c-col>
+<c-col md="4">
+<label cLabel for="date"> تاريخ الميلاد</label>
+<input type="date" class="form-control" name="date" id="date" [(ngModel)] = "date">
+</c-col>
+<c-col md="4">
+<label cLabel for="jobDate"> تاريخ النوظيف</label>
+<input type="date" class="form-control" name="jobDate" id="jobDate" [(ngModel)] = "jobDate">
+</c-col>
+<c-col md="4">
+<label cLabel for="phone">رقم الهاتف</label>
+<input cFormControl id="phone" required type="text" value="" [(ngModel)]="phone" name="phone"/>
+<!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+<c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+</c-col>
+<c-col md="4">
+<label cLabel for="phoneNumber">رقم هاتف اخر</label>
+<input cFormControl id="phoneNumber" required type="text" value="" [(ngModel)]="phoneNumber" name="phoneNumber"/>
+<!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+<c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+</c-col>
+<c-col md="4">
+<label cLabel for="savedKoraan">القدر المحفوظ</label>
+<input cFormControl id="savedKoraan" required type="text" value="" [(ngModel)]="savedKoraan" name="savedKoraan"/>
+<!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+<c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+</c-col>
+<c-col md="4">
+<label cLabel for="qualification">المؤهل الدراسي</label>
+<input cFormControl id="qualification" required type="text" value="" [(ngModel)]="qualification" name="qualification"/>
+<!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+<c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+</c-col>
+<c-col md="4">
+<label cLabel for="extraQualification">مؤهلات أخري</label>
+<input cFormControl id="extraQualification" type="text" value="" [(ngModel)]="extraQualification" name="extraQualification"/>
+<!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+<!-- <c-form-feedback [valid]="false">{{msg}}</c-form-feedback> -->
+</c-col>
+    <c-col md="3">
+        <label cLabel for="validationCustom04">الفرع</label>
+        <select aria-label="Default select example" cSelect [(ngModel)]="BranchId"  name="BranchId" class="form-control">
+            <option *ngFor="let item of brancehs; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+    </c-col>
+    <c-col md="4">
+        <label cLabel for="validationCustom01">كلمة المرور</label>
+        <input cFormControl id="validationCustom01" required type="text" value="" [(ngModel)]="password" name="password" type="password"/>
+        <!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="4">
+        <label cLabel for="validationCustom01">تأكيد كملة المرور</label>
+        <input cFormControl id="validationCustom01" required type="text" value="" [(ngModel)]="confirmPass" name="confirmPass" type="password"/>
+        <!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="4">
+        <label cLabel for="validationCustom07">فعال</label>
+        <c-input-group class="mb-3">
+            <span cInputGroupText>
+              <div>
+                <input cFormCheckInput id="checkOne" type="checkbox"
+                [(ngModel)]="active" name="active" />
+              </div>
+            </span>
+            <!-- <input aria-label="Text input with checkbox" cFormControl/> -->
+          </c-input-group>
+        <!-- <label cLabel for="validationCustom07">فعال</label>
+        <input cFormCheckInput id="checkOne" type="checkbox" id="validationCustom07"/> -->
+    </c-col>
+    <c-col xs="12">
+        <button cButton class="me-1" color="primary" type="submit">
+            تسجيل
+        </button>
+        <!-- <button (click)="onReset1()" cButton color="secondary" type="reset">
+            افرغ الحقول
+        </button> -->
+    </c-col>
+</form>
+<!-- <c-alert color="success">A simple success alert—check it out!</c-alert> -->

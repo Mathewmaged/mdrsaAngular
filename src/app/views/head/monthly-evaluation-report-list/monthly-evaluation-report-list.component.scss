@@ -1,0 +1,105 @@
+.evaluation-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  
+  .evaluation {
+    width: calc(50% - 10px); /* Adjust for spacing */
+    margin-bottom: 20px; /* Space between rows */
+    border: 1px solid #ddd; /* Optional: add a border */
+    padding: 10px; /* Optional: add padding */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Optional: add shadow */
+    background-color: #f9f9f9; /* Optional: background color */
+  }
+  
+  .item-grid {
+    display: grid; /* Use grid layout */
+    grid-template-columns: repeat(2, 1fr); /* Two columns */
+    gap: 10px; /* Space between items */
+    margin-bottom: 10px; /* Space below the item grid */
+  }
+  
+  .item {
+    /* No specific width needed as grid handles the layout */
+  }
+  
+  .separator {
+    border: 0;
+    border-top: 1px solid #ddd; /* Light separator line */
+    margin: 10px 0; /* Space above and below the separator */
+  }
+  @media print {
+    .hidden-print {
+      display: block; /* Ensure the element is visible during print */
+      background-image: url(../../../../assets/images/border-93-a4-size-clipart-xl.png);
+      background-size: cover; /* Adjust as necessary */
+      width: 100%;
+      padding: 10px; /* Optional padding */
+      border: none; /* Optional border styling */
+    }
+    .printable {
+      page-break-after: always; /* Ensure content breaks properly */
+      border: 1px solid black; /* Add a border/frame */
+      padding: 10px; /* Optional padding for aesthetics */
+      margin: 10px; /* Optional margin to create space around the frame */
+    }
+  
+    /* Hide all other elements during print */
+    body * {
+      visibility: hidden;
+    }
+  
+    .hidden-print, .hidden-print * {
+      visibility: visible; /* Make the print section and its contents visible */
+    }
+    .sepTitle{
+      width: 50% !important;
+    }
+    // .hidden-print {
+    //   width: 100%;
+    //   text-align: right;
+    //   direction: rtl !important;
+    //   display: block !important; /* Change to block for printing */
+    // }
+    p {
+      page-break-inside: avoid;
+    }
+    .frame {
+      padding: 10px !important; /* Padding for the frame */
+      text-align: center; /* Center-align content */
+    }
+  
+    .report-image { 
+      max-width: 100%; /* Responsive image */
+      height: 100px !important; /* Maintain aspect ratio */
+      margin-bottom: 20px;
+      /* Space below the image */
+    }
+  
+    button {
+      display: none; /* Hide the print button */
+    }
+  
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+  
+    th,
+    td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+  
+    th {
+      background-color: #f2f2f2;
+    }
+  
+    tr:hover {
+      background-color: #f1f1f1; /* This won't apply in print, but keep it for screen */
+    }
+  }
+  

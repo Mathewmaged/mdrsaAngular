@@ -1,0 +1,73 @@
+<c-card class="mb-4">
+    <c-card-header>
+      {{details.title}}
+    </c-card-header>
+    <c-card-body>
+      <div class="bd-example">
+        <dl class="row">
+          <dt class="col-sm-3">الفرع</dt>
+          <dd class="col-sm-9">{{details.branchName}}</dd>
+
+          <dt class="col-sm-3">عن شهر</dt>
+          <dd class="col-sm-9">{{details.createDate | date:"M"}}</dd>
+
+          <dt class="col-sm-3">الموظف المسؤول</dt>
+          <dd class="col-sm-9">{{details.userName}}</dd>
+          
+          <dt class="col-sm-3">التاريخ</dt>
+          <dd class="col-sm-9">{{details.createDate | date:"d/M/yyyy"}}</dd>
+
+          
+          <dt class="col-sm-3">ملاحظات</dt>
+          <dd class="col-sm-9">{{details.notes}}</dd>
+
+          <c-col md="12">
+            <!-- <label>الاختيارات</label> -->
+            <div class="row">
+                <div class="col-md-4">
+                    <input type="checkbox" [disabled]="details.studentAffairsCheck" id="studentAffairsCheck" [(ngModel)]="details.studentAffairsCheck" name="studentAffairsCheck" />
+                    <dd class="col-sm-9" *ngIf="details.studentAffairsCheck != null">{{details.affairsCreateDate | date:"d/M/yyyy"}}</dd>
+                    <br>
+                    <label for="studentAffairsCheck">ا / ايـمــــان عــبــد الســـلام مـحمـود<br>ادارة شـئون طـلاب مـعـهــد الــعــــز</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="checkbox" [disabled]="details.accountantCheck" id="accountantCheck" [(ngModel)]="details.accountantCheck" name="accountantCheck" />
+                    <dd class="col-sm-9" *ngIf="details.accountantCheck != null">{{details.accountantCreateDate | date:"d/M/yyyy"}}</dd>
+                    <br>
+                    <label for="accountantCheck">ا / محمود سيد منوفي<br>ادارة حســـابــــات مـعهــد الــعـــــز</label>
+                </div>
+                <div class="col-md-4">
+                    <input type="checkbox" [disabled]="details.adminCheck" id="adminCheck" [(ngModel)]="details.adminCheck" name="adminCheck" />
+                    <dd class="col-sm-9" *ngIf="details.adminCreateDate != null">{{details.adminCreateDate | date:"d/M/yyyy"}}</dd>
+                    <br>
+                    <label for="adminCheck">ش/ مـحـمــــود عــبـــد الـســـــلام<br>مديـــر عــام لشـئـون مـعهــد الــعـــــز</label>
+                </div>
+            </div>
+        </c-col>
+          <!--<dt class="col-sm-3 c-d-block c-text-truncate">اخر شهر سداد</dt>
+          <dd class="col-sm-9 c-d-block c-text-truncate">{{details.lastMonthPaid}} / {{details.years}}</dd> -->
+        </dl>
+      </div>
+    </c-card-body>
+  </c-card>
+  <h3>  الطلاب </h3>
+  <table [striped]="true" cTable >
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">اسم الطالب</th>
+        <th scope="col">الحلقة</th>
+        <th scope="col">المبلغ</th>
+        <th scope="col">عن شهر</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of details.studentsMonthlySubscription; let i = index">
+        <th scope="row">{{i+1}}</th>
+        <td>{{item.student.name}}</td>
+        <td>{{item.className}}</td>
+        <td>{{item.cost}}</td>
+        <td>{{item.monthName}}</td>
+      </tr>
+    </tbody>
+  </table>

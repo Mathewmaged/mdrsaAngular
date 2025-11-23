@@ -1,0 +1,133 @@
+<c-card class="mb-4">
+    <c-card-header>
+      {{details.title}}
+    </c-card-header>
+    <c-card-body>
+      <div class="bd-example">
+        <dl class="row">
+          <dt class="col-sm-3">الفرع</dt>
+          <dd class="col-sm-9">{{details.branchName}}</dd>
+
+          <dt class="col-sm-3">عن شهر</dt>
+          <dd class="col-sm-9">{{details.monthName}}</dd>
+
+          <dt class="col-sm-3">الموظف المسؤول</dt>
+          <dd class="col-sm-9">{{details.userName}}</dd>
+          
+          <dt class="col-sm-3">التاريخ</dt>
+          <dd class="col-sm-9">{{details.createDate | date:"d/M/yyyy"}}</dd>
+
+          <!--<dt class="col-sm-3 c-d-block c-text-truncate">اخر شهر سداد</dt>
+          <dd class="col-sm-9 c-d-block c-text-truncate">{{details.lastMonthPaid}} / {{details.years}}</dd> -->
+        </dl>
+      </div>
+    </c-card-body>
+  </c-card>
+  <c-col md="12">
+    <label cLabel for="validationCustom03">ملاحظات</label>
+    <textarea cFormControl disabled>{{details.notes}}</textarea>
+  </c-col>
+  <table [striped]="true" cTable dir="rtl">
+    <thead style="text-align: center;">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">اسم المُعلم</th>
+        <!-- <th scope="col">التاريخ</th>
+        <th scope="col">الفرع</th>
+        <th scope="col">الموظف المسؤول</th>
+        <th scope="col">عن شهر / سنة</th> -->
+        <th scope="col">تفاصيل</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of details.lnkMonthlyEvalution | paginate: { itemsPerPage: 10, currentPage: p }; let i = index "
+        style="text-align: center;">
+        <th scope="row">{{i+1}}</th>
+        <td>{{item.user.userName}}</td>
+        <!-- <td>{{item.createDate | date:"d/M/yyyy"}}</td>
+        <td>{{item.branchName}}</td>
+        <td>{{item.userName}}</td>
+        <td>{{item.monthName}}  {{item.createDate | date:"/yyyy"}}</td> -->
+        
+        <!-- <td><label *ngIf="item.lastMonthPaid != null">{{item.lastMonthPaid}} / {{item.years}}</label></td> -->
+  
+    
+        <td><button color="info" cButton class="me-1" (click)="navigateToDetails(item)"  [cModalToggle]="modalXl.id" style="color: white;">
+            تفاصيل
+          </button></td>
+      </tr>
+    </tbody>
+  
+  </table>
+  <c-col md="12">
+    <pagination-controls previousLabel="السابق" nextLabel="التالي" class="text-center"
+      (pageChange)="p = $event"></pagination-controls>
+  </c-col>
+  <c-modal #modalXl id="modalXl" size="xl">
+    <c-modal-header>
+      <h5 cModalTitle *ngIf="selectedData != null">{{selectedData.user.userName}}</h5>
+    </c-modal-header>
+    <c-modal-body>
+      <c-row *ngIf="selectedData != null">
+
+      
+      <c-col md="4">
+        <label cLabel for="attendance">الحضور</label>
+        <input cFormControl id="attendance" required type="text" value="{{selectedData.attendance}}" name="selectedData.attendance" disabled/>
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="shkl7lka">شكل الحلقة</label>
+        <input cFormControl id="shkl7lka" required type="text" value="{{selectedData.shkl7lka}}" name="selectedData.shkl7lka" disabled />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="a7kamWkor2an">الأحكام والقرآن</label>
+        <input cFormControl id="a7kamWkor2an" required type="text" value="{{selectedData.a7kamWkor2an}}" disabled  />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="klamGanbiLL7lka">الكلام الجانبي للحقة</label>
+        <input cFormControl id="klamGanbiLL7lka" required type="text" value="{{selectedData.klamGanbiLL7lka}}" disabled />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="eltzamM3ayerElmkan">الالتزام بمعايير المكان</label>
+        <input cFormControl id="eltzamM3ayerElmkan" required type="text" value="{{selectedData.eltzamM3ayerElmkan}}" disabled />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="groups">الجروب</label>
+        <input cFormControl id="groups" required type="text" value="{{selectedData.groups}}" disabled />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="nsbt7dorElTolab">نسبة حضور الطلاب</label>
+        <input cFormControl id="nsbt7dorElTolab" required type="text" value="{{selectedData.nsbt7dorElTolab}}" disabled />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="elTo7faWAl7des">التحفة والحديث</label>
+        <input cFormControl id="elTo7faWAl7des" required type="text" value="{{selectedData.elTo7faWAl7des}}" disabled />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="eslobElmo3lma">أسلوب المعلمة</label>
+        <input cFormControl id="eslobElmo3lma" required type="text" value="{{selectedData.eslobElmo3lma}}"  disabled />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="tkrarEl7ader">تكرار الحاضر</label>
+        <input cFormControl id="tkrarEl7ader" required type="text" value="{{selectedData.tkrarEl7ader}}" disabled />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="t7fexElTalbElMotmyz">تحفيز الطالب المتميز</label>
+        <input cFormControl id="t7fexElTalbElMotmyz" required type="text" value="{{selectedData.t7fexElTalbElMotmyz}}" disabled />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="tslemAlTolabElMotmyzen">تسليم أسماء الطلاب المتميزون</label>
+        <input cFormControl id="tslemAlTolabElMotmyzen" required type="text" value="{{selectedData.tslemAlTolabElMotmyzen}}" disabled />
+      </c-col>
+      <c-col md="4">
+        <label cLabel for="validationCustom01">القيام بالمقرر وتحضيره باليوم التربوي</label>
+        <input cFormControl id="t7derElMokrr" required type="text" value="{{selectedData.t7derElMokrr}}" disabled />
+      </c-col>
+      <c-col md="4" style="display: flex;">
+        <label cLabel >معلم مثالي</label>
+        <svg xmlns="http://www.w3.org/2000/svg" width="25" viewBox="0 0 512 512"  fill="yellow" *ngIf="selectedData.idealTeacher; else rate" ><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg>
+        <ng-template #rate><svg xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 576 512" ><path d="M287.9 0c9.2 0 17.6 5.2 21.6 13.5l68.6 141.3 153.2 22.6c9 1.3 16.5 7.6 19.3 16.3s.5 18.1-5.9 24.5L433.6 328.4l26.2 155.6c1.5 9-2.2 18.1-9.7 23.5s-17.3 6-25.3 1.7l-137-73.2L151 509.1c-8.1 4.3-17.9 3.7-25.3-1.7s-11.2-14.5-9.7-23.5l26.2-155.6L31.1 218.2c-6.5-6.4-8.7-15.9-5.9-24.5s10.3-14.9 19.3-16.3l153.2-22.6L266.3 13.5C270.4 5.2 278.7 0 287.9 0zm0 79L235.4 187.2c-3.5 7.1-10.2 12.1-18.1 13.3L99 217.9 184.9 303c5.5 5.5 8.1 13.3 6.8 21L171.4 443.7l105.2-56.2c7.1-3.8 15.6-3.8 22.6 0l105.2 56.2L384.2 324.1c-1.3-7.7 1.2-15.5 6.8-21l85.9-85.1L358.6 200.5c-7.8-1.2-14.6-6.1-18.1-13.3L287.9 79z"/></svg></ng-template>
+      </c-col>
+      </c-row>
+    </c-modal-body>
+  </c-modal>

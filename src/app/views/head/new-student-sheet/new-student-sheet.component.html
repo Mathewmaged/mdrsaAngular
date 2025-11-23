@@ -1,0 +1,77 @@
+<form #customStylesForm="ngForm" (ngSubmit)="onSubmit1()" [validated]="customStylesValidated" cForm
+  class="row g-3 needs-validation">
+  <c-col md="4">
+    <label cLabel for="validationCustom01">تقرير الطلاب الجدد</label>
+    <input cFormControl id="validationCustom01" required type="text" value="" [(ngModel)]="title" name="title" />
+    <!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+    <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+  </c-col>
+  <c-col md="3">
+    <label cLabel for="validationCustom03">الشهر</label>
+    <select cSelect id="validationCustom03" required [(ngModel)]="monthId" name="monthId">
+      <option *ngFor="let item of months; let i = index" value="{{item.id}}">{{item.name}}</option>
+    </select>
+    <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+  </c-col>
+  <c-col md="12">
+    <label cLabel for="validationCustom03">ملاحظات</label>
+    <textarea cFormControl id="notes" rows="5" [(ngModel)]="notes" name="notes"></textarea>
+  </c-col>
+  <c-col md="12" dir="rtl">
+    <!-- <ng-multiselect-dropdown dir="rtl" style="text-align: right;"
+        [placeholder]="'اختر الطلاب الجدد'"
+        [settings]="dropdownSettings"
+        [data]="studentClassDTO"
+        [(ngModel)]="selectedItems"
+        (onSelect)="onItemSelect($event)"
+        (onDeSelect)="onItemDeSelect($event)"
+      >
+      </ng-multiselect-dropdown> -->
+    <table class="table table-bordered table-striped table-hover js-basic-example dataTable" id="DataTables_Table_0"
+      role="grid" aria-describedby="DataTables_Table_0_info">
+      <thead>
+        <th>#</th>
+        <th>اسم الطالب</th>
+        <th>الايجابيات</th>
+        <th>السلبيات</th>
+        <th class="text-center">أضف</th>
+        <th class="text-center">مسح</th>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rows; let i = index">
+          <td>
+            {{i+1}}
+          </td>
+          <td>
+            <select name="id{{i}}" id="id{{i}}" [(ngModel)]="row[0]" class="form-control">
+              <option *ngFor="let item of studentClassDTO" value="{{item.id}}"> {{item.name}} </option>
+            </select>
+          </td>
+          <td>
+            <input type="text" name="quantity{{i}}" id="quantity{{i}}" [(ngModel)]="row[1]" class="form-control"
+              placeholder=" الايجابيات ...">
+          </td>
+          <td>
+            <input type="text" name="Price{{i}}" id="Price{{i}}" [(ngModel)]="row[2]" class="form-control"
+              placeholder="السلبيات...">
+          </td>
+          <td (click)="addInput(row,$event)" style="text-align: center;"><svg xmlns="http://www.w3.org/2000/svg"
+              width="30" viewBox="0 0 512 512">
+              <path
+                d="M256 80c0-17.7-14.3-32-32-32s-32 14.3-32 32V224H48c-17.7 0-32 14.3-32 32s14.3 32 32 32H192V432c0 17.7 14.3 32 32 32s32-14.3 32-32V288H400c17.7 0 32-14.3 32-32s-14.3-32-32-32H256V80z" />
+            </svg></td>
+          <td (click)="DeleteInput(row,$event)" style="text-align: center;"><svg xmlns="http://www.w3.org/2000/svg"
+              width="30" viewBox="0 0 512 512">
+              <path
+                d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z" />
+            </svg></td>
+        </tr>
+      </tbody>
+    </table>
+  </c-col>
+  <c-col xs="12">
+    <button cButton class="me-1" color="primary" type="submit" [disabled]="isSubmitting || !customStylesForm.valid">
+      تسجيل
+    </button>
+  </c-col>
+</form>

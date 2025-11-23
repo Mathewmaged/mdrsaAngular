@@ -1,0 +1,14 @@
+<form #customStylesForm="ngForm" (ngSubmit)="onSubmit1()" [validated]="customStylesValidated" cForm
+    class="row g-3 needs-validation">
+    <c-col md="4">
+        <label cLabel for="validationCustom01">اسم الفرع</label>
+        <input cFormControl id="validationCustom01" required type="text" value="" [(ngModel)]="branchName" name="branchName"/>
+        <!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col xs="12">
+        <button cButton class="me-1" color="primary" type="submit">
+            حفظ
+        </button>
+    </c-col>
+</form>

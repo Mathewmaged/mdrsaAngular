@@ -1,0 +1,80 @@
+<form #customStylesForm="ngForm" (ngSubmit)="onSubmit1()" cForm class="row g-3 needs-validation">
+
+  <c-col md="3">
+    <label cLabel for="validationCustom04">الفرع</label>
+    <select cSelect id="validationCustom04" required [(ngModel)]="BranchId" name="BranchId">
+      <option value="0">اختر</option>
+      <option *ngFor="let item of brancehs; let i = index" value="{{item.id}}">{{item.name}}</option>
+    </select>
+  </c-col>
+  <c-col xs="12" style="margin-bottom: 40px;">
+    <button cButton class="me-1" color="primary" type="submit">
+      بحث
+    </button>
+  </c-col>
+</form>
+<table [striped]="true" cTable>
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">اسم الموظف</th>
+      <th scope="col">الفرع</th>
+      <th scope="col">الحضور</th>
+      <th scope="col">تسجيل حضور</th>
+      <th scope="col">الانصراف</th>
+      <th scope="col">تسجيل الانصراف</th>
+      <th scope="col" *ngIf="roleId == 1"> حذف الحضور</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of user; let i = index">
+      <th scope="row">{{i+1}}</th>
+      <td>{{item.userName}}</td>
+      <td>{{item.branchName}}</td>
+      <td>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 512 512" fill="green"
+          *ngIf="item.attendStatus; else loggedOut">
+          <path
+            d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z" />
+        </svg>
+        <ng-template #loggedOut><svg xmlns="http://www.w3.org/2000/svg" fill="red" width="20" viewBox="0 0 512 512">
+            <path
+              d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z" />
+          </svg></ng-template>
+      </td>
+      <td><button color="success" cButton class="me-1" (click)="submitAttend(item.userId)" style="color: white;">
+          تسجيل الحضور
+        </button></td>
+      <td>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 512 512" fill="green"
+          *ngIf="item.departureStatus; else loggedOu">
+          <path
+            d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z" />
+        </svg>
+        <ng-template #loggedOu><svg xmlns="http://www.w3.org/2000/svg" fill="red" width="20" viewBox="0 0 512 512">
+            <path
+              d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z" />
+          </svg></ng-template>
+      </td>
+      <td ><button color="info" cButton class="me-1" (click)="submitDeparture(item.userId)" style="color: white;">
+          تسجيل الانصراف
+        </button></td>
+      <td *ngIf="roleId == 1">
+        <button cButton color="danger" style="color:white" *ngIf="item.attendStatus"
+          (click)="deleteAttendance(item.userId)">
+          حذف الحضور
+        </button>
+      </td>
+
+    </tr>
+  </tbody>
+</table>
+<c-col md="12">
+  <label cLabel for="validationCustom03">ملاحظات</label>
+  <textarea cFormControl id="notes" rows="5" [(ngModel)]="notes" name="notes"></textarea>
+</c-col>
+<c-col xs="12" style="margin-block:20px;">
+  <button cButton class="me-1" color="primary" (click)="submitNote()">
+    حفظ
+  </button>
+</c-col>

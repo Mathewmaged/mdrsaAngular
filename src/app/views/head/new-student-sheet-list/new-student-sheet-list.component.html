@@ -1,0 +1,131 @@
+<form #customStylesForm="ngForm" (ngSubmit)="onSubmit1()" cForm class="row g-3 needs-validation">
+    <!-- <c-col md="3">
+        <label cLabel for="validationCustom01">اسم التقرير</label>
+        <input cFormControl id="validationCustom01" required type="text" value="" [(ngModel)]="name" placeholder="اسم التقرير"
+          name="name" />
+    </c-col> -->
+    <c-col md="3" *ngIf="userRoleId == 1">
+        <label cLabel for="validationCustom04">الفرع</label>
+        <select cSelect id="validationCustom04" required [(ngModel)]="BranchId" name="BranchId">
+          <option value="0">اختر</option>
+          <option *ngFor="let item of brancehs; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+    </c-col>
+    <c-col md="3" *ngIf="userRoleId == 1">
+        <label cLabel for="validationCustom04">الموظفين</label>
+        <select cSelect id="validationCustom04" required [(ngModel)]="selectedUserId" name="selectedUserId">
+          <option value="0">اختر</option>
+          <option *ngFor="let item of user; let i = index" value="{{item.userId}}">{{item.userName}}</option>
+        </select>
+      </c-col>
+    <c-col md="3">
+        <label cLabel for="validationCustom04">الشهر</label>
+        <select cSelect id="validationCustom04" required [(ngModel)]="monthId" name="monthId">
+          <option value="0">اختر</option>
+          <option *ngFor="let item of months; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+      </c-col>
+      <!-- <c-col md="3">
+        <label cLabel for="validationCustom04">السنة</label>
+        <select cSelect id="validationCustom04" required [(ngModel)]="yearId" name="yearId">
+          <option value="0">اختر</option>
+          <option *ngFor="let item of years; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+      </c-col> -->
+      <c-col xs="12" style="margin-bottom: 40px;">
+        <button cButton class="me-1" color="primary" type="submit">
+          بحث
+        </button>
+      </c-col>
+</form>
+<button cButton class="me-1" color="primary" (click)="navigateToAddReport()" style="float: left;margin-bottom: 20px;">
+  إضافة تقرير
+</button>
+<table [striped]="true" cTable dir="rtl">
+    <thead style="text-align: center;">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">اسم التقرير</th>
+        <th scope="col">التاريخ</th>
+        <th scope="col">الفرع</th>
+        <th scope="col">الموظف المسؤول</th>
+        <th scope="col">عن شهر / سنة</th>
+        <th scope="col">تفاصيل</th>
+        <th>طباعة</th>
+        <th *ngIf="userRoleId == 1">حذف</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of reports | paginate: { itemsPerPage: 15, currentPage: p }; let i = index "
+        style="text-align: center;">
+        <th scope="row">{{i+1}}</th>
+        <td>{{item.title}}</td>
+        <td>{{item.createDate | date:"d/M/yyyy"}}</td>
+        <td>{{item.branchName}}</td>
+        <td>{{item.userName}}</td>
+        <td>{{item.monthName}}  {{item.createDate | date:"/yyyy"}}</td>
+        
+        <!-- <td><label *ngIf="item.lastMonthPaid != null">{{item.lastMonthPaid}} / {{item.years}}</label></td> -->
+
+    
+        <td><button color="info" cButton class="me-1" (click)="navigateToDetails(item.id)" style="color: white;">
+            تفاصيل
+          </button></td>
+          <td><button color="secondary" cButton class="me-1" (click)="print(item.id)" style="color: white;">
+            طباعة
+          </button></td>
+          <td *ngIf="userRoleId == 1">
+            <button color="danger" cButton class="me-1" (click)="delete(item.id,item.title)" style="color: white;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash" viewBox="0 0 16 16">
+                <path d="M5.5 0a.5.5 0 0 1 .5.5V1h5V.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V1h1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h1V.5a.5.5 0 0 1 .5-.5h3zM1 2v11h14V2H1z"/>
+              </svg>
+          </button></td> 
+      </tr>
+    </tbody>
+  
+  </table>
+
+  <div #printSection class="hidden-print d-none" *ngIf="details">
+    <div style=" border: 2px solid #000;padding: 20px;height: 97%;">
+      <img src="../../../../assets/images/EzzLogo.jpeg" alt="Report Image" class="report-image" height="100xp" style="margin: auto;
+      display: block; " />
+      <h2 style="margin: auto;display: flex;justify-content: center;padding-block: 20px;">{{ details.title }}</h2>
+      <div style="padding-block: 5px;width: 100%;display: flex;">
+        <div style="width: 50%;">
+          <p><strong>اسم الفرع:</strong> {{ details.branchName }}</p>
+        </div>
+        <div style="width: 50%;">
+          <p class="sepTitle"><strong>التاريخ :</strong> {{ details.createDate | date:'short' }}</p>
+        </div>
+      </div>
+      <div style="padding-block: 5px;width: 100%;display: flex;">
+        <div style="width: 50%;">
+          <p><strong>الشهر:</strong> {{ details.monthName }}</p>
+        </div>
+        <div style="width: 50%;">
+          <p><strong>مدخل التقرير:</strong> {{ details.userName }}</p>
+        </div>
+      </div>
+      <h3>ملاحظات:</h3>
+      <p [innerHTML]="details.notes"></p>
+    <h3>تقرير الطلاب:</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">اسم الطالب</th>
+          <th scope="col">الإيجابيات</th>
+          <th scope="col">السلبيات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let report of details.lnkNewStudentReport; let i = index">
+          <th scope="row">{{i+1}}</th>
+          <td>{{ report.student.name }}</td>
+          <td>{{ report.positivies }}</td>
+          <td>{{report.negativies}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  </div>

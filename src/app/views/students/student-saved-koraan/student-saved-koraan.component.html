@@ -1,0 +1,21 @@
+<h3>{{studentName}}</h3>
+<form #customStylesForm="ngForm" (ngSubmit)="onSubmit1()" cForm class="row g-3 needs-validation" [validated]="customStylesValidated">
+    <c-col md="3">
+        <label cLabel for="validationCustom03">الجزء</label>
+        <select cSelect id="validationCustom03" required [(ngModel)]="koraanPartId" name="koraanPartId">
+            <option *ngFor="let item of koraanParts; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <div class="mb-3">
+        <label cLabel class="form-label" for="validationTextarea" >
+            ملاحظات
+        </label>
+        <textarea cFormControl id="validationTextarea" placeholder="ملاحظات" [(ngModel)]="notes" name="notes"></textarea>
+    </div>
+    <c-col xs="12">
+        <button cButton class="me-1" color="primary" type="submit">
+            حفظ
+        </button>
+      </c-col>
+</form>

@@ -1,0 +1,61 @@
+<form
+  #customStylesForm="ngForm"
+  (ngSubmit)="onSubmit()"
+  [validated]="customStylesValidated"
+  cForm
+  class="row g-3 needs-validation"
+>
+
+  <!-- اختيار الفرع يظهر فقط لو المستخدم مدير -->
+  <c-col md="3" *ngIf="roleId == 1">
+    <label cLabel for="validationCustom04">الفرع</label>
+    <select
+      cSelect
+      id="validationCustom04"
+      required
+      [(ngModel)]="BranchId"
+      name="BranchId"
+    >
+      <option value="0">اختر</option>
+      <option *ngFor="let item of branches" [value]="item.id">
+        {{ item.name }}
+      </option>
+    </select>
+    <c-form-feedback [valid]="false">{{ msg }}</c-form-feedback>
+  </c-col>
+
+  <c-col md="4">
+    <label cLabel for="validationCustom01">اسم المصروف</label>
+    <input
+      cFormControl
+      id="validationCustom01"
+      required
+      type="text"
+      [(ngModel)]="name"
+      name="name"
+    />
+    <c-form-feedback [valid]="false">{{ msg }}</c-form-feedback>
+  </c-col>
+
+  <c-col md="4">
+    <label cLabel for="validationCustom02">التكلفة</label>
+    <input
+      cFormControl
+      id="validationCustom02"
+      required
+      type="number"
+      [(ngModel)]="cost"
+      name="cost"
+    />
+    <c-form-feedback [valid]="false">{{ msg }}</c-form-feedback>
+  </c-col>
+
+  <c-col xs="12">
+    <button cButton class="me-1" color="primary" type="submit">
+      تحديث
+    </button>
+    <button (click)="onReset()" cButton color="secondary" type="reset">
+      إلغاء
+    </button>
+  </c-col>
+</form>

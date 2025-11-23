@@ -1,0 +1,79 @@
+<c-col lg="12" sm="12" class="mt-3" [ngStyle]="{position: 'relative'}">
+    <c-toaster [placement]="position" [ngStyle]="{display: 'contents'}" >
+      <c-toast [autohide]="true" [fade]="true" [visible]="toastStatus" color="danger">
+        <c-toast-header>حدث خطأ</c-toast-header>
+        <c-toast-body>{{errorMsg}}</c-toast-body>
+      </c-toast>
+    </c-toaster>
+  </c-col>
+  <c-col lg="12" sm="12" class="mt-3" [ngStyle]="{position: 'relative'}">
+    <c-toaster [placement]="position" [ngStyle]="{display: 'contents'}" >
+      <c-toast [autohide]="true" [fade]="true" [visible]="suceesToasts" color="success">
+        <!-- <c-toast-header>حدث خطأ</c-toast-header> -->
+        <c-toast-body style="color: white;">تم الحفظ</c-toast-body>
+      </c-toast>
+    </c-toaster>
+  </c-col>
+<form #customStylesForm="ngForm" (ngSubmit)="onSubmit1()" [validated]="customStylesValidated" cForm
+    class="row g-3 needs-validation">
+    <c-col md="4">
+        <label cLabel for="validationCustom01">اسم الطالب</label>
+        <input cFormControl id="validationCustom01" required type="text" value="" [(ngModel)]="studentName" name="studentName"/>
+        <!-- <c-form-feedback [valid]="true">Looks good!</c-form-feedback> -->
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="4">
+        <label cLabel for="validationCustom02">رقم الهاتف</label>
+        <input cFormControl id="validationCustom02" required  [(ngModel)]="phone" name="phone"/>
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="4">
+        <label cLabel for="validationCustom02">العنوان</label>
+        <input cFormControl id="validationCustom02" required  [(ngModel)]="address" name="address"/>
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="4">
+        <label cLabel for="validationCustom02">العمر</label>
+        <input cFormControl id="validationCustom02" required type="number" value="0"  min="1" [(ngModel)]="age" name="age"/>
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="4">
+        <label cLabel for="validationCustom02">التكلفة</label>
+        <input cFormControl id="validationCustom02" required  [(ngModel)]="cost" name="cost"/>
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="3" *ngIf="roleId == 1 || roleId == 4">
+        <label cLabel for="validationCustom04">الفرع</label>
+        <select aria-label="Default select example" cSelect
+        (ngModelChange)="onChange($event)"
+        [(ngModel)]="BranchId"  name="BranchId" class="form-control">
+            <option *ngFor="let item of brancehs; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+    </c-col>
+    <c-col md="3">
+        <label cLabel for="validationCustom04">اسم الفصل</label>
+        <select cSelect id="validationCustom04" required [(ngModel)]="classId" name="classId">
+            <!-- <option value="0">اختر..</option> -->
+            <option *ngFor="let item of studentClassDTO; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col md="3">
+        <label cLabel for="validationCustom04">القسم</label>
+        <select cSelect id="validationCustom05" required [(ngModel)]="studentCategoryId" name="studentCategoryId">
+            <option  *ngFor="let item of studentCategories; let i = index" value="{{item.id}}">{{item.name}}</option>
+        </select>
+        <c-form-feedback [valid]="false">{{msg}}</c-form-feedback>
+    </c-col>
+    <c-col xs="12">
+        <button cButton class="me-1" color="primary" type="submit">
+            تسجيل
+        </button>
+        <button (click)="saveAndAdd()" cButton class="me-1" color="primary" >
+            حفظ واضافة
+        </button>
+        <button (click)="onReset1()" cButton color="secondary" type="reset">
+            افرغ الحقول
+        </button>
+    </c-col>
+</form>

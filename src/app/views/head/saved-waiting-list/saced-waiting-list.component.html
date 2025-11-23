@@ -1,0 +1,54 @@
+
+<table [striped]="true" cTable dir="rtl">
+    <thead style="text-align: center;">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">اسم الطالب</th>
+        <th scope="col">اسم المُعلم</th>
+        <th scope="col">ملاحظات المُعلم</th>
+        <th scope="col">تاريخ الحفظ</th>
+        <th scope="col">جزء الحفظ</th>
+        <th scope="col">تأكيد الحفظ</th>
+        <!-- <th scope="col">باقي / منقطع</th>
+   
+        <th scope="col">تفاصيل</th> -->
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of waittingList | paginate: { itemsPerPage: 15, currentPage: p }; let i = index "
+        style="text-align: center;">
+        <th scope="row">{{i+1}}</th>
+        <!-- <td>{{item.studentCode}}</td> -->
+        <td>{{item.studentName}}</td>
+        <td>{{item.teacherName}}</td>
+        <td>{{item.teacherNotes}}</td>
+        
+        <td>{{item.teacherApprovedDate | date:"d/M/yyyy"}}</td>
+        <td>{{item.partName}}</td>
+        <td><button color="success" cButton class="me-1" (click)="navigateToEdit(item.id)" style="color: white;">
+            تأكيد
+          </button></td>
+        <!-- <td><label *ngIf="item.lastMonthPaid != null">{{item.lastMonthPaid}} / {{item.years}}</label></td>
+        <td>
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" viewBox="0 0 512 512" fill="green"
+            *ngIf="item.active; else loggedOut">
+            <path
+              d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z" />
+          </svg>
+          <ng-template #loggedOut><svg xmlns="http://www.w3.org/2000/svg" fill="red" width="20" viewBox="0 0 512 512">
+              <path
+                d="M256 48a208 208 0 1 1 0 416 208 208 0 1 1 0-416zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM175 175c-9.4 9.4-9.4 24.6 0 33.9l47 47-47 47c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l47-47 47 47c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-47-47 47-47c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-47 47-47-47c-9.4-9.4-24.6-9.4-33.9 0z" />
+            </svg></ng-template>
+        </td> -->
+        <!-- 
+        <td><button color="info" cButton class="me-1" (click)="navigateToDetails(item.id)" style="color: white;">
+            تفاصيل
+          </button></td> -->
+      </tr>
+    </tbody>
+  
+  </table>
+  <c-col md="12">
+    <pagination-controls previousLabel="السابق" nextLabel="التالي" class="text-center"
+      (pageChange)="p = $event"></pagination-controls>
+  </c-col>
