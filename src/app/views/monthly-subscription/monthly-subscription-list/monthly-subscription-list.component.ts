@@ -126,12 +126,15 @@ export class MonthlySubscriptionListComponent {
       this.monthlySubscriptionService.deleteMonthlySubscription(id).subscribe({
         next: () => {
           // Refresh the list or perform any other necessary actions
-          this.reports = this.reports.filter(report => report.id !== id);
+          // this.reports = this.reports.filter(report => report.id !== id);
+          this.ngOnInit();
         },
         error: (err) => {
+          this.ngOnInit();
           console.error('Error deleting monthly subscription:', err);
         }
       });
+       this.ngOnInit();
     }
   }
 }

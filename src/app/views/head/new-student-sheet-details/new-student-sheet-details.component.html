@@ -23,6 +23,12 @@
       </div>
     </c-card-body>
   </c-card>
+    <c-col md="12">
+  <label cLabel for="validationCustom">الملاحظات</label>
+  <c-card  style="background-color: white;width: 100%;margin: auto;padding: 12px;
+  border-radius: 5px;border: 1px solid var(--cui-input-border-color, #b1b7c1)">
+ {{details.notes}}
+  </c-card>
   <h3>  الطلاب </h3>
   <table [striped]="true" cTable >
     <thead>

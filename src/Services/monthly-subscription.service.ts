@@ -30,6 +30,8 @@ export class MonthlySubscriptionService {
     });
   }
   deleteMonthlySubscription(branchId: any) {
-    return this.http.delete<any>(SERVER_URL + 'StudentMonthlySubscription/Delete/' + branchId);
+    console.log(SERVER_URL + 'StudentMonthlySubscription/Delete/' + branchId+"/" + localStorage.getItem('userId'));
+    
+    return this.http.delete<any>(SERVER_URL + 'StudentMonthlySubscription/Delete/' + branchId+"/" + localStorage.getItem('userId'));
   }
 }

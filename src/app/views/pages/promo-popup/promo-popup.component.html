@@ -1,0 +1,23 @@
+<div class="overlay" *ngIf="show">
+  <div class="popup">
+    <button class="close-btn" (click)="closePopup()">✕</button>
+
+    <div class="slider-wrapper">
+      <button class="nav-btn next" (click)="prevSlide()" dir="rtl">&#10094;</button>
+
+      <img [src]="imageUrl + adsList[currentIndex]?.photo" class="ad-image" alt="Ads" />
+
+      <button class="nav-btn prev" (click)="nextSlide()" dir="rtl">&#10095;</button>
+    </div>
+
+    <div class="dots">
+      <span *ngFor="let img of adsList; let i = index" [class.active]="i === currentIndex" (click)="goToSlide(i)">
+      </span>
+    </div>
+
+    <!-- Only show if this slide has attachment -->
+    <div class="cta" *ngIf="adsList[currentIndex]?.attachment">
+      <button class="action-btn" (click)="download()">تحميل المرفق</button>
+    </div>
+  </div>
+</div>

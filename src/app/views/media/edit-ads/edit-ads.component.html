@@ -1,0 +1,64 @@
+<div class="container" *ngIf="ad">
+  <h2>تعديل إعلان</h2>
+
+  <form #customStylesForm="ngForm" (ngSubmit)="update(customStylesForm)" cForm class="row g-3 needs-validation">
+
+    <!-- <div class="form-group">
+      <label>Title</label>
+      <input class="form-control" name="title" [(ngModel)]="ad.title" required>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea class="form-control" name="description" [(ngModel)]="ad.description"></textarea>
+    </div> -->
+    <c-col md="6">
+      <div class="form-group">
+        <label>تاريخ البدء</label>
+        <input type="date" class="form-control" name="startDate" [(ngModel)]="ad.startDate" required>
+      </div>
+    </c-col>
+    <c-col md="6">
+      <div class="form-group">
+        <label>تاريخ الانتهاء</label>
+        <input type="date" class="form-control" name="endDate" [(ngModel)]="ad.endDate" required>
+      </div>
+    </c-col>
+
+<c-col md="6" *ngIf="ad.photo">
+      <label>الصورة الحالية</label>
+      <img [src]="imageUrl + ad.photo" class="img-fluid rounded" style="max-width: 200px;">
+    </c-col>
+
+    <!-- Current file -->
+    <c-col md="6" *ngIf="ad.attachment">
+      <label>الملف الحالي</label><br>
+      <a [href]="imageUrl + ad.attachment" target="_blank">
+        {{ ad.attachment.split('/')[1] }}
+      </a>
+    </c-col>
+
+    <!-- Change photo -->
+    <c-col md="6">
+      <label>تغيير الصورة (اختياري)</label>
+      <input type="file" class="form-control" (change)="onPhotoSelected($event)">
+    </c-col>
+
+    <!-- Change file -->
+    <c-col md="6">
+      <label>تغيير الملف (اختياري)</label>
+      <input type="file" class="form-control" (change)="onAttachmentSelected($event)">
+    </c-col>
+    <c-col md="4">
+      <div class="form-group">
+        <label>الترتيب</label>
+        <input type="number" class="form-control" name="sortIndex" [(ngModel)]="ad.sortIndex" required>
+      </div>
+    </c-col>
+    <div class="w-100">
+      <c-col md="4">
+        <button class="btn btn-primary mt-3 w-50" type="submit">تعديل</button>
+      </c-col>
+    </div>
+  </form>
+</div>

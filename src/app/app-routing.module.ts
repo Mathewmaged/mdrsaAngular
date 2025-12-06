@@ -125,6 +125,16 @@ const routes: Routes = [
         loadChildren: () =>
           import('./views/logs/logs-routing.module').then((m) => m.LogsRoutingModule)
       },
+      // {
+      //   path: 'settings',
+      //   loadChildren: () =>
+      //     import('./views/settings/settings-routing.module').then((m) => m.SettingsRoutingModule)
+      // },
+      {
+        path: 'media',
+        loadChildren: () =>
+          import('./views/media/media.module').then((m) => m.MediaModule)
+      },
     ]
   },
   {
@@ -155,12 +165,13 @@ const routes: Routes = [
       title: 'Register Page'
     }
   },
-  {path: '**', redirectTo: 'login'}
+  { path: '**', redirectTo: 'login' }
 ];
 
 @NgModule({
   imports: [
-RouterModule.forRoot(routes, {
+  
+  RouterModule.forRoot(routes, {
       scrollPositionRestoration: 'top',
       anchorScrolling: 'enabled',
       initialNavigation: 'enabledBlocking'

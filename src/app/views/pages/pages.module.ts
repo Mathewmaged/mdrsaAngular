@@ -9,7 +9,7 @@ import { Page500Component } from './page500/page500.component';
 import { ButtonModule, CardModule, DropdownModule, FormModule, GridModule, ToastModule } from '@coreui/angular';
 import { IconModule } from '@coreui/icons-angular';
 import { FormsModule } from '@angular/forms';
-
+// import { PromoPopupComponent } from './promo-popup/promo-popup.component';
 
 @NgModule({
   declarations: [
@@ -17,10 +17,12 @@ import { FormsModule } from '@angular/forms';
     RegisterComponent,
     Page404Component,
     Page500Component,
+    // PromoPopupComponent
     
   ],
   imports: [
-    CommonModule,
+  
+  CommonModule,
     PagesRoutingModule,
     CardModule,
     ButtonModule,

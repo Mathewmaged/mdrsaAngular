@@ -64,8 +64,6 @@ export class AddExpensesComponent {
       }
       );
     }
-    // else{
-    // }
   }
   onReset1() {
     this.customStylesValidated = false;

@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { StudentClassModel } from 'src/Models/student-class';
-import { BranchService } from 'src/Services/branch.service';
+import { StudentClassModel } from '../../../../../src/Models/student-class';
+import { BranchService } from '../../../../../src/Services/branch.service';
 
 @Component({
   selector: 'app-add-branch',

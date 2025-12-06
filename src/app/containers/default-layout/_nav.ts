@@ -218,8 +218,27 @@ export const navItems: INavData[] =
           name: 'الطلاب',
           url: '/logs/studentLogs'
         },
+        {
+          name: 'الاشتراكات الشهرية للطلاب',
+          url: '/logs/monthlySubscriptionLogs'
+        },
       ]
-    }
+    },
+    {
+      name: 'الميديا',
+      url: '/media',
+      iconComponent: { name: 'cil-puzzle' },
+      children: [
+        {
+          name: 'الاعلانات',
+          url: '/media/Ads'
+        },
+        // {
+        //   name: 'اضافة فرع',
+        //   url: '/branches/addBranch'
+        // }
+      ]
+    },
     // {
     //   name: 'Base',
     //   url: '/base',

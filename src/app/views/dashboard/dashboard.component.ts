@@ -3,6 +3,8 @@ import { UntypedFormControl, UntypedFormGroup } from '@angular/forms';
 
 import { DashboardChartsData, IChartProps } from './dashboard-charts-data';
 import { Router } from '@angular/router';
+import { AdsService } from '../../../Services/ads.service';
+import { AdsModel } from '../../../Models/ads-model';
 
 interface IUser {
   name: string;
@@ -23,7 +25,7 @@ interface IUser {
   styleUrls: ['dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
-  constructor(private chartsData: DashboardChartsData,private router: Router,) {
+  constructor(private chartsData: DashboardChartsData,private router: Router, private adsService: AdsService,) {
   }
   
   cards = [
@@ -126,8 +128,11 @@ export class DashboardComponent implements OnInit {
     trafficRadio: new UntypedFormControl('Month')
   });
   public items = <any>[];
-
+  showAd = false;
+  adsList: AdsModel[] = [];
   ngOnInit(): void {
+    this.loadAds();
+    
     this.initCharts();
    if (localStorage.getItem('roleId') == "1" || localStorage.getItem('roleId') == "4")
     this.admin = true;
@@ -135,6 +140,18 @@ export class DashboardComponent implements OnInit {
          this.sh2on = true;
        else
          this.teacher = true;
+  }
+  loadAds() {
+    this.adsService.getAllAdds().subscribe({
+      next: (data) => {this.adsList = data
+        
+        if (localStorage.getItem('showAd') === '1' && this.adsList.length > 0) {
+    this.showAd = true;
+    localStorage.removeItem('showAd');
+  }
+      },
+      error: (err) => console.error(err)
+    });
   }
 
   initCharts(): void {

@@ -1,0 +1,53 @@
+<div class="container">
+  <h2>قائمة الإعلانات</h2>
+
+  <button class="btn btn-primary mb-3" (click)="goToAdd()">
+    إضافة إعلان جديد
+  </button>
+
+  <table cTable [striped]="true" dir="rtl">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>صورة</th>
+        <th>الملف</th>
+        <!-- <th>العنوان</th>
+        <th>الوصف</th> -->
+        <th>تاريخ البدء</th>
+        <th>تاريخ الانتهاء</th>
+        <th>وظائف</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let ad of adsList">
+        <td>{{ ad.id }}</td>
+
+        <td>
+          <img *ngIf="ad.photo" [src]="imageUrl + ad.photo" width="80" height="60" />
+        </td>
+
+        <td>
+          <ng-container *ngIf="ad.attachment; else noFile">
+            <a [href]="imageUrl + ad.attachment" target="_blank">عرض الملف</a>
+          </ng-container>
+          <ng-template #noFile>
+            لا يوجد ملف
+          </ng-template>
+        </td>
+
+        <!-- <td>{{ ad.title }}</td>
+        <td>{{ ad.description }}</td> -->
+
+        <td>{{ ad.startDate | date:"d/M/yyyy"}}</td>
+        <td>{{ ad.endDate | date:"d/M/yyyy" }}</td>
+
+        <td>
+          <button color="info" cButton style="color: white;" (click)="editAd(ad.id)">
+            تعديل
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
